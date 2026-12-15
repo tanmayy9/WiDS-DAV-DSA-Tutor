@@ -53,13 +53,29 @@
     so differences between runs come from what we changed and not from random sampling.
 
 ## Task 1: Corpus and chunking
-| | fixed-size | heading-based |
-|---|---|---|
-| chunks | | |
-| min / median / max size | | |
+| | fixed-size (1000/100) | heading-based (headings only) | heading-based (final, min 300 / max 2500) |
+|---|---|---|---|
+| articles | 164 | 164 | 164 |
+| chunks | 1858 | 1048 | 1124 |
+| min / median / max size (chars) | 108 / 1000 / 1000 | 31 / 966 / 15775 | 62 / 1193 / 7061 |
+| chunks under 300 chars | 34 | 132 | 16 |
+| chunks over 2500 chars | 0 | 152 | 16 |
 
-- A badly cut fixed-size chunk and why it would hurt search:
-- One design decision you made, and why:
+The final corpus is close to the mentors' reference (about 1,100 chunks, median about 1,200).
+
+- A badly cut fixed-size chunk and why it would hurt search: The first chunk of
+  `graph/dijkstra.md` starts with the title and the introduction, runs across the
+  `## Algorithm` heading, and stops mid-sentence and mid-formula at "for each vertex $v".
+  It mixes two topics (what the problem is, and how the algorithm works), so a query about
+  how Dijkstra works matches it only through a fragment, and the rest of the sentence that
+  defines d[v] sits in the next chunk. The chunk also has no section label, so search has
+  nothing to tell it which part of the article it came from.
+- One design decision you made, and why: Code blocks are never split. Without the size
+  rules, 152 chunks were over 2500 characters (max 15,775) and 132 were under 300. With
+  merging (min 300) and splitting only between paragraphs (max 2500), those dropped to 16
+  and 16. The 16 that remain over 2500 are single code blocks that would be unreadable if
+  cut in half, and a chunk with half a function in it would be worse for the LLM in Task 5
+  than one long chunk. The cost is a few oversized chunks (max 7,061).
 
 ## Task 2: BM25
 - Worked example result (your scores for "negative weights"):

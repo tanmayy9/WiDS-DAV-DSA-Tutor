@@ -139,12 +139,30 @@ The final corpus is close to the mentors' reference (about 1,100 chunks, median 
     k1 in {0.9, 1.2, 1.5, 2.0} and b in {0.3, 0.5, 0.75, 1.0}.
 
 ## Task 3: Embeddings
+Model: `all-MiniLM-L6-v2` (384 dimensions), 1,124 chunks, top 5.
+
 | query | BM25 good? | embeddings good? |
 |---|---|---|
-| | | |
+| fenwick tree prefix sum | Yes: all 5 from `fenwick.md` | Yes: all 5 from `fenwick.md` |
+| order tasks so each comes after its dependencies | No: topological sort missing, mostly noise | No: topological sort missing, returns job scheduling |
+| paint a graph with two colours | Partly: `bipartite-check.md#0` 4th | Partly: `bipartite-check.md#3` 4th, but it is only a list of practice links |
+| [PENDING: my query 1] | | |
+| [PENDING: my query 2] | | |
 
-- When does each win, in your own words?
-- *(Level 3)* cache, model comparison:
+- **When does each win?** BM25 works when the query uses the same words as the notes,
+  like "fenwick". Embeddings are meant to help when the wording differs, but on my two
+  paraphrased queries they did not clearly beat BM25. For "order tasks" they stayed near
+  the theme of ordering jobs but picked the wrong algorithm. For "paint" the top hit was
+  still tree painting.
+- **Possible reason:** MiniLM reads only about the first 256 tokens of a chunk, so longer
+  chunks are only partly represented. I have not tested whether this caused these misses.
+- *(Level 3)* **Cache:** embedding the corpus took about 26 s (18 batches) on the first
+  run. Later runs load the saved `.npy` file. Total run time without cache: [PENDING] s,
+  with cache: [PENDING] s. The file name is a hash of the model name and chunk text, so
+  changing either one forces a re-embed.
+- **Hybrid (RRF):** [PENDING]. It combines ranks because BM25 scores and cosine
+  similarities are on different scales.
+- **MiniLM vs bge-small:** [PENDING, numbers after Task 4]
 
 ## Task 4: Benchmark and evaluation
 **All questions:**

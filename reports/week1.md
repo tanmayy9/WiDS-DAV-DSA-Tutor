@@ -10,7 +10,7 @@
   chat model. gpt-oss models spend part of `max_tokens` on hidden reasoning, so with the
   default of 800 some answers came back empty or cut off; I raised the default to 2000.
 - Embedding model:
-- Levels completed per task (e.g. T0: 1-2-3, T1: 1-2, ...): T0: 1-2-3
+- Levels completed per task (e.g. T0: 1-2-3, T1: 1-2, ...): T0: 1-2-3, T2: 1-2-3 (k1/b tuning in Level 3 is waiting for the Task 4 questions)
 
 ## Task 0: First LLM call
 - Best hallucination caught (question / LLM answer / correct answer / why it went wrong):
@@ -79,8 +79,64 @@ The final corpus is close to the mentors' reference (about 1,100 chunks, median 
 
 ## Task 2: BM25
 - Worked example result (your scores for "negative weights"):
-- Queries where BM25 worked / failed, and why:
+  - Level 1 and Level 2 tests pass (2/2 and 8/8). The Level 2 tests compare my numbers with a
+    slow, obvious version of the formula to many decimal places.
+  - 3-document example from Retrieval 101, `score(["negative", "weights"])`:
+    **[PASTE YOUR CODE OUTPUT HERE]** (expected about [0.963, 1.039, 0.0]).
+  - My IDFs from the hand calculation: **[PASTE YOUR IDF VALUES HERE]**.
+  - The third document gets exactly 0.0 because it contains neither query word.
+- Queries where BM25 worked / failed, and why (1,124 chunks, top 5, matched words checked in code):
+  - **Worked: "fenwick tree prefix sum".** All 5 hits come from `data_structures/fenwick.md`.
+    "fenwick" is a rare word, so its IDF is high and it pulls in the right article. The top 2
+    chunks match all four words (`fenwick, prefix, sum, tree`). The very top chunk is
+    "Overview (part 2)" and not the Implementation chunk, which is a small ranking quibble.
+  - **Worked: "shortest path in a weighted graph".** The hits are Bellman-Ford,
+    Floyd-Warshall, 0-1 BFS and Dijkstra, which are all shortest-path articles. The query uses
+    the articles' own words, and 4 of the 5 hits match `graph, path, shortest, weighted`.
+    Dijkstra's introduction is only 4th, because the others also match "path", which Dijkstra's
+    introduction does not.
+  - **Failed: "how do I order tasks so each comes after the ones it depends on".** The right
+    answer is topological sorting, and it is not in the top 5. The top hit is
+    `knapsack.md#10` (the Practise Problems list), matching only `ones, tasks`: the word
+    "tasks" is in the AtCoder URLs (`.../tasks/dp_d`), and my tokenizer splits URLs into
+    words. The other hits match only generic words (`each, ones, order, after, comes`), so
+    they are noise from geometry, suffix arrays and binary search. The question describes the
+    idea in plain English, while the article would say "topological sort" and "DAG", and
+    there is no stemming, so "depends" matches nothing.
+  - **Failed (partly): "can I paint a graph with two colours".** The right chunk,
+    `graph/bipartite-check.md#0`, is only 4th. The first three hits are from
+    `tree_painting.md` because "paint" matches literally, but that article is about painting
+    the edges of a tree, which is a different meaning of the word. The bipartite chunk
+    matches only `graph, two`. "colours" matches nothing, since there is no stemming and the
+    article does not say "colour", and the query never says "bipartite".
+  - Pattern: BM25 only matches exact words. It works when the query uses the document's own
+    vocabulary and goes wrong when the query describes the concept in other words. This is
+    what I expect embeddings to fix in Task 3, using these same queries.
 - *(Level 3)* speed before/after, library comparison, best k1/b:
+  - **Speed** (1,124 chunks, 5 queries x 50 repeats, average per query): the plain-loop
+    `score_slow` takes 1.517 ms and the inverted-index NumPy `score` takes 0.028 ms, about
+    **54x faster**. The two versions agree (`np.allclose` on all 5 queries) and the tests
+    still pass.
+  - **Library comparison** (`rank_bm25.BM25Okapi`, same tokens, k1 = 1.5, b = 0.75): on 5
+    queries the top 5 are identical for 2 of them (the "order tasks" and "shortest path"
+    queries). On the other 3 they differ only slightly: on "binary search" ranks 4 and 5 are
+    swapped; on "fenwick tree prefix sum" the library has `fenwick.md#0` 4th and `#10` 5th,
+    while mine has `#1` 4th and `#0` 5th; on "paint a graph" the library has
+    `tree_painting#2` 3rd and the bipartite chunk 5th, while mine has the bipartite chunk
+    4th. The top hit was the same in all 5 queries.
+  - **Why they differ:** the TF part is the same formula. The difference is the IDF.
+    `BM25Okapi` uses `log((N - df + 0.5) / (df + 0.5))`, which goes **negative for words that
+    appear in more than half of the documents**, and the library then replaces negative values
+    with a small positive floor (epsilon times the average IDF). My formula
+    `ln(1 + (N - df + 0.5) / (df + 0.5))` never goes negative. Both are close for rare words
+    and differ most for common ones, which changes how much a word like "tree" or "graph"
+    counts and so shuffles close scores. I have not checked which query words in this
+    corpus are above the N/2 line.
+  - **Which is more sensible:** mine. A word that appears in most chunks should carry
+    almost no weight, not a negative weight, and a patch value that depends on the average
+    IDF of the whole corpus is an arbitrary extra rule.
+  - **Best k1/b:** not done yet. I need the Task 4 test questions to compare Recall@5 for
+    k1 in {0.9, 1.2, 1.5, 2.0} and b in {0.3, 0.5, 0.75, 1.0}.
 
 ## Task 3: Embeddings
 | query | BM25 good? | embeddings good? |

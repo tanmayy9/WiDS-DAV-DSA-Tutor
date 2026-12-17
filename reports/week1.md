@@ -220,17 +220,41 @@ It finds more of the gold articles somewhere in the top 10, but ranks some of th
 Hybrid could be useful later as a candidate generator for a reranker. A 0.08 gap on 20
 questions is small and may not hold on a larger benchmark.
 
+## Setup
+- Embedding model: `all-MiniLM-L6-v2` (384 dimensions)
+- Levels completed per task: T0: 1-2-3, T1: 1-2, T2: 1-2-3 (k1/b tuning not done),
+  T3: 1-2, T4: 1-2 (Level 3: hybrid experiment only), T5: 1-2
+
 ## Task 5: RAG with citations
-- Summary line from `compare_baseline.py`:
-- RAG clearly better (question + why):
-- Plain LLM better or equal (question + why):
-- RAG failed (question + why):
-- *(Level 3)* refusal rate on unanswerable questions, citation faithfulness (x/10), prompt experiments:
+- Summary line from `compare_baseline.py` (BM25, k=5): 10 questions. RAG answers with at
+  least one citation: 7/10. Answers citing a source that doesn't exist: 0/10. Answers
+  saying "not in my notes": 2/10.
+
+The three examples below are extra questions run with `ask.py` (BM25), not part of the 10.
+
+- **RAG clearly better: "How does the Desopo-Pape algorithm manage its queue, and when
+  can it be slow?"** RAG described the three vertex sets, when a vertex goes to the front
+  or back of the deque, and the exponential worst case, citing `desopo_pape.md`. The plain
+  LLM invented a three-region deque and a "move to front" step, and said the worst case is
+  O(V·E). It was long and confident but wrong.
+- **Plain LLM better or equal: "How does path compression speed up DSU?"** Both explained
+  flattening the tree and the O(α(n)) bound with union by rank/size. RAG was much shorter,
+  but one uncited sentence suggests path compression alone gives nearly constant time,
+  which is not right (it is O(log n) on average). The plain answer added code and an
+  example, with a small slip in the example. I call it a tie.
+- **RAG failed: "When should I use a Fenwick tree instead of a segment tree?"** BM25
+  retrieved no chunk from `fenwick.md`. The answer said arbitrary intervals need a segment
+  tree, but a Fenwick tree handles range sums as prefix(r) - prefix(l-1). The model also
+  wrote citations as 【S4】 instead of [S4], so the checker reported no citations. The
+  plain LLM was better here.
+- *(Level 3)* refusal rate, citation faithfulness, prompt experiments: not done yet.
 
 ## Reflection
-- The most surprising thing this week:
-- What still feels fuzzy:
+- The most surprising thing this week: the plain LLM can invent detailed, confident
+  pseudocode for a less common algorithm (Desopo-Pape).
+- What still feels fuzzy: how to check that a cited source really supports a sentence,
+  and why retrieval can miss the most obvious article.
 - 3 questions for my mentor:
-  1.
-  2.
-  3.
+  1. Should the citation checker also accept other bracket styles such as 【S1】?
+  2. How can we measure citation faithfulness without checking every sentence by hand?
+  3. Would hybrid retrieval with a reranker be worth trying next?

@@ -165,23 +165,60 @@ Model: `all-MiniLM-L6-v2` (384 dimensions), 1,124 chunks, top 5.
 - **MiniLM vs bge-small:** [PENDING, numbers after Task 4]
 
 ## Task 4: Benchmark and evaluation
-**All questions:**
+**All questions (20):**
 
 | retriever | recall@1 | recall@3 | recall@5 | recall@10 | mrr |
 |---|---|---|---|---|---|
-| bm25 | | | | | |
-| dense | | | | | |
+| bm25 | 0.32 | 0.53 | 0.55 | 0.62 | 0.52 |
+| dense | 0.50 | 0.64 | 0.68 | 0.78 | 0.65 |
 
-**My 10 questions:** (same table)
+**My 10 questions:**
+
+| retriever | recall@1 | recall@3 | recall@5 | recall@10 | mrr |
+|---|---|---|---|---|---|
+| bm25 | 0.25 | 0.45 | 0.45 | 0.45 | 0.40 |
+| dense | 0.50 | 0.65 | 0.65 | 0.80 | 0.58 |
+
+Dense is ahead on every metric. With only 20 questions, I treat the exact gap with caution.
+Recall counts the fraction of gold docs found, so a question with several gold articles can
+score below 1 even when the top hit is correct.
 
 **5 failures analyzed:**
-1.
-2.
-3.
-4.
-5.
+1. **Order tasks by dependencies (mentors-06), both missed.** The article talks about
+   vertices, edges and "topological order", never "tasks". BM25's top chunks matched
+   "task/tasks/list" (first gold chunk at rank 11). Dense likely went to job scheduling
+   because of the word "tasks". Type: different wording.
+2. **Clusters where every node reaches every other (tanmayy9-02), both missed.** The article
+   defines "strongly connected components" with "vertices" and formal notation, while I wrote
+   "node" and "clusters". BM25 ranked the first gold chunk 37th. Dense returned connected
+   components and BFS, likely a similar but wrong topic.
+3. **Smallest value in every block of k (tanmayy9-05), both missed.** The article says
+   "minimum" and "subarrays of fixed length". My word "block" pulled BM25 to sqrt
+   decomposition and sqrt-tree (gold at rank 29). Type: different wording.
+4. **Divide then take mod a prime (tanmayy9-06), both missed.** The article is framed as
+   "modular multiplicative inverse", not division. BM25 matched "divide/dividing/mod/prime"
+   in primality tests (gold at rank 8). Dense returned big-integer chunks, likely because of
+   "huge numbers".
+5. **Cheapest roads to connect all cities (mentors-08), dense missed.** BM25 ranked
+   `mst_prim.md#0` first because it uses the roads and cities example. Dense returned
+   geometry chunks and bridge searching, likely drawn by the city wording.
 
-*(Level 3)* experiment tables (chunking, k1/b, models, hybrid), failure categories with counts, and your recommendation:
+**Observation:** most of these are vocabulary or framing gaps.
+
+*(Level 3)* **Experiment: hybrid (RRF), all 20 questions**
+
+| retriever | recall@1 | recall@3 | recall@5 | recall@10 | mrr |
+|---|---|---|---|---|---|
+| bm25 | 0.32 | 0.53 | 0.55 | 0.62 | 0.52 |
+| dense | 0.50 | 0.64 | 0.68 | 0.78 | 0.65 |
+| hybrid | 0.47 | 0.51 | 0.60 | 0.85 | 0.65 |
+
+Hybrid has the best recall@10 but is below dense at recall@3 and @5, with the same MRR.
+It finds more of the gold articles somewhere in the top 10, but ranks some of them lower.
+
+**Recommendation (for now):** use dense, since the tutor will use only the top few chunks.
+Hybrid could be useful later as a candidate generator for a reranker. A 0.08 gap on 20
+questions is small and may not hold on a larger benchmark.
 
 ## Task 5: RAG with citations
 - Summary line from `compare_baseline.py`:

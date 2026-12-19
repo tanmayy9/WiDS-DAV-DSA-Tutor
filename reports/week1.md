@@ -31,26 +31,14 @@
     faulty example along with the correct conclusion.
   - **Other issues:** DSU with path compression only was called Θ(log n), a confident
     simplification (the exact bound depends on the ratio of operations to elements). The
-    wavelet tree answer listed `rangeMode` at O(log σ), which I suspect is wrong but did
-    not verify against a source. Several answers were truncated by the token limit.
+    wavelet tree answer listed `rangeMode` at O(log σ), which wrong and correct answer is There is no general \(O(\log \sigma)\) range-mode guarantee for a standard wavelet tree. Additional data structures or specialized algorithms are needed for efficient range-mode queries.Simply saying "with extra tricks" is insufficient because it does not specify the additional structure or its complexity. Several answers were truncated by the token limit.
 - What changing the system prompt did: The tutor prompt ("first-year student, one small
   example, max 5 sentences") gave exactly 5 sentences with one correct worked example. The
   pirate prompt changed only the tone, and with no constraints the answer became long
   (headers, table, two code examples) and got cut off. So the system prompt controls style,
   length and format, not the underlying knowledge, which is why in Task 5 it will be what
   forces the model to use our sources.
-- *(Level 3)* average latency, tokens per call, temperature experiment:
-  - Retries: up to 3 attempts with exponential backoff (5s, 10s, 20s), re-raising after the
-    last one. Not tested against a live failure. It retries on every exception, including
-    401/404 that can never succeed.
-  - Logging: each call appends model, latency and token counts to `LOG`; `summary()` prints
-    the totals.
-  - Over 6 short calls: 0.90 s average latency; 498 prompt + 822 completion = 1320 tokens
-    (about 83 prompt and 137 completion per call).
-  - Temperature (same question, 3 runs each): at 0 all three answers were word-for-word
-    identical. At 1.0 all three differed, and one changed the content (it described how
-    the stack is built and used "non-increasing/non-decreasing"). We use 0 for experiments
-    so differences between runs come from what we changed and not from random sampling.
+
 
 ## Task 1: Corpus and chunking
 | | fixed-size (1000/100) | heading-based (headings only) | heading-based (final, min 300 / max 2500) |
@@ -81,10 +69,18 @@ The final corpus is close to the mentors' reference (about 1,100 chunks, median 
 - Worked example result (your scores for "negative weights"):
   - Level 1 and Level 2 tests pass (2/2 and 8/8). The Level 2 tests compare my numbers with a
     slow, obvious version of the formula to many decimal places.
-  - 3-document example from Retrieval 101, `score(["negative", "weights"])`:
-    **[PASTE YOUR CODE OUTPUT HERE]** (expected about [0.963, 1.039, 0.0]).
-  - My IDFs from the hand calculation: **[PASTE YOUR IDF VALUES HERE]**.
-  - The third document gets exactly 0.0 because it contains neither query word.
+  - 3-document example from Retrieval 101 (D1 length 6, D2 length 8, D3 length 5; N = 3,
+    avgdl = 6.333, k1 = 1.5, b = 0.75), query "negative weights". Code output:
+    `score(["negative", "weights"])` = **[0.963, 1.039, 0.0]**, which matches the hand
+    calculation in the guide.
+  - IDFs: df(negative) = 2 and df(weights) = 2, so idf = ln(1 + (3 - 2 + 0.5)/(2 + 0.5)) =
+    ln(1.6) = **0.470** for both. For comparison, df(dijkstra) = 1 gives idf = **0.981**,
+    so a rarer word counts about twice as much (rule 1).
+  - Length part k1 x (1 - b + b x len/avgdl): D1 = 1.441, D2 = 1.796, D3 = 1.263. D2 is
+    longer, so its number is bigger and its score is held back (rule 3).
+  - Scores: D1 = 0.470 x 1.024 + 0.470 x 1.024 = 0.963; D2 = 0.470 x 1.317 + 0.470 x 0.894
+    = 1.039; D3 = 0.0 because it contains neither query word. D2 says "negative" twice, but
+    that gives 1.317 and not 2 x 1.024 = 2.048, which is saturation (rule 2).
 - Queries where BM25 worked / failed, and why (1,124 chunks, top 5, matched words checked in code):
   - **Worked: "fenwick tree prefix sum".** All 5 hits come from `data_structures/fenwick.md`.
     "fenwick" is a rare word, so its IDF is high and it pulls in the right article. The top 2
@@ -135,34 +131,62 @@ The final corpus is close to the mentors' reference (about 1,100 chunks, median 
   - **Which is more sensible:** mine. A word that appears in most chunks should carry
     almost no weight, not a negative weight, and a patch value that depends on the average
     IDF of the whole corpus is an arbitrary extra rule.
-  - **Best k1/b:** not done yet. I need the Task 4 test questions to compare Recall@5 for
-    k1 in {0.9, 1.2, 1.5, 2.0} and b in {0.3, 0.5, 0.75, 1.0}.
+  - **Best k1/b:** not done yet. 
+  - Here "mine" means the bm25.py which I edited.
 
 ## Task 3: Embeddings
 Model: `all-MiniLM-L6-v2` (384 dimensions), 1,124 chunks, top 5.
 
-| query | BM25 good? | embeddings good? |
-|---|---|---|
-| fenwick tree prefix sum | Yes: all 5 from `fenwick.md` | Yes: all 5 from `fenwick.md` |
-| order tasks so each comes after its dependencies | No: topological sort missing, mostly noise | No: topological sort missing, returns job scheduling |
-| paint a graph with two colours | Partly: `bipartite-check.md#0` 4th | Partly: `bipartite-check.md#3` 4th, but it is only a list of practice links |
-| [PENDING: my query 1] | | |
-| [PENDING: my query 2] | | |
+| query | BM25 | embeddings (MiniLM) | hybrid (RRF) |
+|---|---|---|---|
+| fenwick tree prefix sum | Good: all 5 from `fenwick.md` | Good: all 5 from `fenwick.md` | Good: all 5 from `fenwick.md` |
+| order tasks so each comes after its dependencies | Failed: topological sort missing, mostly noise | Failed: job-scheduling articles | Failed: knapsack practice problems, two-machine scheduling, then unrelated chunks |
+| paint a graph with two colours | Partly: `bipartite-check#0` only 4th, tree painting above it | Partly: `bipartite-check#3` 4th, but that chunk is only a list of practice links; #1 is tree painting | Best of the three: tree painting still #1, but `bipartite-check#0` and `#1` are 2nd and 3rd |
+| find roads whose removal disconnects the network | Good: both bridge articles at #1 and #2 | Good: same two at #1 and #2, and #3 and #4 are related connectivity topics | Both bridge articles #1 and #2, but #3 to #5 are flow-with-demands chunks and a Hungarian algorithm literature list, which are off-topic |
+| z function string matching | Partly: `z-function.md` appears, but 2 of 5 hits are `main_lorentz.md`; the "Search the substring" chunk is missing | Good: 4 of 5 from `z-function.md`, "Search the substring" (`#8`) is 2nd | Partly: `main_lorentz#6` is 1st, `#8` drops to 5th |
 
-- **When does each win?** BM25 works when the query uses the same words as the notes,
-  like "fenwick". Embeddings are meant to help when the wording differs, but on my two
-  paraphrased queries they did not clearly beat BM25. For "order tasks" they stayed near
-  the theme of ordering jobs but picked the wrong algorithm. For "paint" the top hit was
-  still tree painting.
-- **Possible reason:** MiniLM reads only about the first 256 tokens of a chunk, so longer
-  chunks are only partly represented. I have not tested whether this caused these misses.
-- *(Level 3)* **Cache:** embedding the corpus took about 26 s (18 batches) on the first
-  run. Later runs load the saved `.npy` file. Total run time without cache: [PENDING] s,
-  with cache: [PENDING] s. The file name is a hash of the model name and chunk text, so
-  changing either one forces a re-embed.
-- **Hybrid (RRF):** [PENDING]. It combines ranks because BM25 scores and cosine
-  similarities are on different scales.
-- **MiniLM vs bge-small:** [PENDING, numbers after Task 4]
+- **When does each win?**
+  - BM25 wins when the query shares distinctive words with the chunk. Query 4 shares
+    "removal" and "disconnected" with the bridge article, so BM25 found it without needing
+    meaning.
+  - Embeddings did better on query 5: the question is about applying the Z-function to
+    string matching, and dense ranked the chunk on exactly that application 2nd. BM25 ranked
+    chunks that repeat "Z-function" often, whatever they were about.
+  - On my two paraphrased queries from Task 2 ("order tasks", "paint a graph"), embeddings
+    did not clearly beat BM25. They stayed near the theme but picked the wrong algorithm or
+    were pulled towards "paint" and "tasks".
+  - Hybrid helped on "paint a graph with two colours" because each retriever ranked a
+    different bipartite chunk reasonably high and RRF combined them. It did not fix "order
+    tasks", because neither list had topological sort. On queries 4 and 5 it pulled in noise
+    that one list ranked deep.
+  - This is only 5 queries, so I treat it as a hint; Task 4 has the real numbers.
+- **Possible reason for dense misses:** MiniLM reads only about the first 256 tokens of a
+  chunk, so long chunks are only partly represented. I have not tested whether this caused
+  these misses.
+- *(Level 1)* cosine similarity on word pairs:
+
+  | pair | cosine |
+  |---|---|
+  | "shortest route when roads have costs" and "Dijkstra's algorithm" | 0.514 |
+  | "shortest route when roads have costs" and "segment tree" | 0.230 |
+  | "undo the most recent action first" and "stack" | 0.048 |
+  | "group friends into connected circles" and "disjoint set union" | 0.180 |
+  | "avoid solving the same subproblem twice" and "memoization" | 0.172 |
+
+  The shortest-route sentence is closer to Dijkstra than to segment tree (0.514 vs 0.230),
+  as expected, even though they share no words. The "undo ... stack" pair scored very low
+  (0.048) even though a human would link them, so the model is weaker on short, abstract
+  descriptions of an idea. These numbers are small in absolute terms, so they only mean
+  something compared with each other.
+- *(Level 3)* **Cache:** one dense query with no cache took 64.2 s in total, of which the
+  embedding step (18 batches) was about 42 s; with the cache it took 23.8 s. So the cache
+  saves the embedding time, about 2.7x faster overall. The remaining 23.8 s is mostly
+  starting Python and loading the model, which the cache cannot remove. The cache file name
+  is a hash of the model name and chunk text, so changing either one forces a re-embed
+  instead of reusing stale vectors.
+- **Why rank fusion and not raw scores:** BM25 scores have no fixed upper limit (19.1 in my
+  runs), while cosine similarities stay between -1 and 1 (0.53 at best here). Adding them
+  would let BM25 dominate, so RRF uses only ranks.
 
 ## Task 4: Benchmark and evaluation
 **All questions (20):**

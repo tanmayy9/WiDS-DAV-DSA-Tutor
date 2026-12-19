@@ -31,7 +31,7 @@
     faulty example along with the correct conclusion.
   - **Other issues:** DSU with path compression only was called Θ(log n), a confident
     simplification (the exact bound depends on the ratio of operations to elements). The
-    wavelet tree answer listed `rangeMode` at O(log σ), which wrong and correct answer is There is no general \(O(\log \sigma)\) range-mode guarantee for a standard wavelet tree. Additional data structures or specialized algorithms are needed for efficient range-mode queries.Simply saying "with extra tricks" is insufficient because it does not specify the additional structure or its complexity. Several answers were truncated by the token limit.
+    wavelet tree answer listed `rangeMode` at O(log σ), which wrong and correct answer is There is no general O(log σ) range-mode guarantee for a standard wavelet tree. Additional data structures or specialized algorithms are needed for efficient range-mode queries.Simply saying "with extra tricks" is insufficient because it does not specify the additional structure or its complexity. Several answers were truncated by the token limit.
 - What changing the system prompt did: The tutor prompt ("first-year student, one small
   example, max 5 sentences") gave exactly 5 sentences with one correct worked example. The
   pirate prompt changed only the tone, and with no constraints the answer became long

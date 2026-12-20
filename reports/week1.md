@@ -1,8 +1,5 @@
 # Week 1 Report: Tanmay Dhule (tanmayy9)
 
-> Copy this file to `reports/week1.md` and fill it in. Short and honest beats long and polished.
-> Tables and numbers are great; "I'm not sure why" is a perfectly good answer if you explain what you tried.
-
 ## Setup
 - LLM provider and model: Groq (free tier), `openai/gpt-oss-120b`. My first choice,
   `llama-3.3-70b-versatile`, returned a 404 (model does not exist or no access), so I listed
@@ -10,7 +7,7 @@
   chat model. gpt-oss models spend part of `max_tokens` on hidden reasoning, so with the
   default of 800 some answers came back empty or cut off; I raised the default to 2000.
 - Embedding model:
-- Levels completed per task (e.g. T0: 1-2-3, T1: 1-2, ...): T0: 1-2-3, T2: 1-2-3 (k1/b tuning in Level 3 is waiting for the Task 4 questions)
+- Levels completed per task (e.g. T0: 1-2-3, T1: 1-2, ...): T0: 1-2, T1: 1-2-3 , T2: 1-2 , T3: 1-2-3 ,T4: 1-2 , T5: 1-2
 
 ## Task 0: First LLM call
 - Best hallucination caught (question / LLM answer / correct answer / why it went wrong):
@@ -31,7 +28,7 @@
     faulty example along with the correct conclusion.
   - **Other issues:** DSU with path compression only was called Θ(log n), a confident
     simplification (the exact bound depends on the ratio of operations to elements). The
-    wavelet tree answer listed `rangeMode` at O(log σ), which wrong and correct answer is There is no general O(log σ) range-mode guarantee for a standard wavelet tree. Additional data structures or specialized algorithms are needed for efficient range-mode queries.Simply saying "with extra tricks" is insufficient because it does not specify the additional structure or its complexity. Several answers were truncated by the token limit.
+    wavelet tree answer listed `rangeMode` at O(log σ), which wrong and correct answer is that there is no general O(log σ) range-mode guarantee for a standard wavelet tree. Additional data structures or specialized algorithms are needed for efficient range-mode queries.Simply saying "with extra tricks" is insufficient because it does not specify the additional structure or its complexity. Several answers were truncated by the token limit.
 - What changing the system prompt did: The tutor prompt ("first-year student, one small
   example, max 5 sentences") gave exactly 5 sentences with one correct worked example. The
   pirate prompt changed only the tone, and with no constraints the answer became long
@@ -243,11 +240,6 @@ It finds more of the gold articles somewhere in the top 10, but ranks some of th
 **Recommendation (for now):** use dense, since the tutor will use only the top few chunks.
 Hybrid could be useful later as a candidate generator for a reranker. A 0.08 gap on 20
 questions is small and may not hold on a larger benchmark.
-
-## Setup
-- Embedding model: `all-MiniLM-L6-v2` (384 dimensions)
-- Levels completed per task: T0: 1-2-3, T1: 1-2, T2: 1-2-3 (k1/b tuning not done),
-  T3: 1-2, T4: 1-2 (Level 3: hybrid experiment only), T5: 1-2
 
 ## Task 5: RAG with citations
 - Summary line from `compare_baseline.py` (BM25, k=5): 10 questions. RAG answers with at

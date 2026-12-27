@@ -94,7 +94,20 @@ def stress_test(code: str, language: str, brute: str, gen, n_tests: int = MAX_TE
     If every test passes, return None. (That is evidence the code is right, not proof.)
     """
     # TODO (Task 3)
-    raise NotImplementedError("Task 3: stress_test")
+    rng = random.Random(seed)
+    start = time.perf_counter()
+    for t in range(n_tests - 1):
+        if time.perf_counter() - start > time_budget:
+            return None
+        n = 1 + t*max_n // n_tests
+        case = gen.generate(rng , n)
+        cex = check_case(code , language , brute , gen , case , time_limit)
+        if cex is not None:
+            cex.tests_run = t + 1
+            return cex.tests_run
+
+    return None    
+          
 
 
 # ----------------------------------------------------------------------------
@@ -151,7 +164,23 @@ def shrink(case, still_fails: Callable[[object], bool], max_tries: int = 2000):
     candidate and says whether the student is still wrong.
     """
     # TODO (Task 3)
-    raise NotImplementedError("Task 3: shrink")
+    steps = 0
+    tries = 0
+    improved = True
+    while improved:
+        improved = False
+        for canditate in shrink_candidates(case):
+              if tries >= max_tries:
+                  break
+              tries += 1
+              if still_fails(canditate):
+                  case = canditate
+                  steps += 1
+                  improved = True
+                  break
+
+    return case , steps      
+    
 
 
 def case_size(case) -> int:

@@ -1,25 +1,21 @@
 # Week 2 Report: Tanmay Dhule (tanmayy9)
 
-Copy this file to `reports/week2.md` and fill it in as you finish each task.
-Write it yourself, in your own words. Do not paste AI-written text.
-It is about your experience, not about being right. Failed attempts are welcome, and so is "I asked AI to explain X".
-A few honest lines per question is enough.
 
 ## Setup
-- Laptop OS (and WSL or Colab?):
+- Laptop OS (and WSL or Colab?): Windows __, with WSL (Ubuntu 26.04)
 - Ollama model I used:
 
 ## Task 1: Running code safely
-1. What I tried first:
+1. What I tried first: 
 2. What went wrong or confused me:
 3. What I did about it (docs, a friend, AI):
 4. One thing I understand now:
 
 ## Task 2: The bug set
-1. What I tried first:
-2. What went wrong or confused me:
-3. What I did about it (docs, a friend, AI):
-4. One thing I understand now:
+1. What I tried first: I did not attempt the optional ones. For `check_logic` I followed the instructions and wrote the code. For `check_correct`, I first did a mistake of calling check_logic instead of run_code. I made 4 entries i.e 1 correct & 3 buggy codes on the problems already listed(knapsack-01 , count-inversions , lis-length , sliding-window-max).
+2. What went wrong or confused me: My `check_correct` code was wrong and it won't compile.
+3. What I did about it (docs, a friend, AI): For `check_correct` I finally used AI to understand the mistake and then proceed from it.
+4. One thing I understand now: A test set needs correct code as well as buggy code, otherwise a tutor that always says "bug" would score 100%.
 
 ## Task 3: The stress tester
 1. What I tried first:

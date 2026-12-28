@@ -11,3 +11,13 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 .DS_Store
+inv_bug.py
+knap_bug.py
+knap_bug.txt
+lis_bug.py
+lis_fail.txt
+window_ok.py
+inv_fail.txt
+knap_fail.txt
+
+

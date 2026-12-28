@@ -96,7 +96,7 @@ def stress_test(code: str, language: str, brute: str, gen, n_tests: int = MAX_TE
     # TODO (Task 3)
     rng = random.Random(seed)
     start = time.perf_counter()
-    for t in range(n_tests - 1):
+    for t in range(n_tests):
         if time.perf_counter() - start > time_budget:
             return None
         n = 1 + t*max_n // n_tests
@@ -104,7 +104,7 @@ def stress_test(code: str, language: str, brute: str, gen, n_tests: int = MAX_TE
         cex = check_case(code , language , brute , gen , case , time_limit)
         if cex is not None:
             cex.tests_run = t + 1
-            return cex.tests_run
+            return cex
 
     return None    
           

@@ -18,10 +18,13 @@
 4. One thing I understand now: A test set needs correct code as well as buggy code, otherwise a tutor that always says "bug" would score 100%.
 
 ## Task 3: The stress tester
-1. What I tried first:
-2. What went wrong or confused me:
-3. What I did about it (docs, a friend, AI):
-4. One thing I understand now:
+1. What I tried first: I implemented `stress_test` and `shrink`by following the instructions given in docstrings of the respective functions. I did not try the optional ones.
+2. What went wrong or confused me: I looped over range(n_tests - 1), which skips one test. On Windows, the C++ test failed with a compile (linker) error, 11/12 passed.
+3. What I did about it (docs, a friend, AI): Used AI to find the mistakes in code. Also, the reason for 11/12 was that I was running it on windows and not on WSL so later I switched on it. Similar mistake I did on earlier tasks.
+4. One thing I understand now: Stress tester is important to check correctness of solution but shrink played a crucial role too because without it student won't understand his/her mistake if the failing testcase is too large. A student needs smaller test cases to understand mistake and work upon it.
+Results:
+- mentors-04: found after 43 random tests, 0 shrink steps, 7.1 s. Coins 7 and 3, target 9.
+- tanmayy9-02: found after 84 random tests, 5 shrink steps, 19.0 s. Input 0 1 0 (mine by hand was 1 3 2).
 
 ## Task 4: The speed checker
 1. What I tried first: I wrote `measure`, `loglog_slope` and `check_speed`. In

@@ -2,7 +2,7 @@
 
 
 ## Setup
-- Laptop OS (and WSL or Colab?): Windows __, with WSL (Ubuntu 26.04)
+- Laptop OS (and WSL or Colab?): Windows 11, with WSL (Ubuntu 26.04)
 - Ollama model I used: Qwen3.5 4B
 
 ## Task 1: Running code safely
@@ -65,8 +65,12 @@ All 17 Mandatory tests in test_task5_agent.py pass. For Step 3: Try it on 2 ment
 2. What went wrong or confused me: I used expected = problem.correct as output but it was source code and run_code's result was a class `RunResult`.
 3. What I did about it (docs, a friend, AI): I used AI to review my code.
 4. One thing I understand now: I understood methods to evaluate the model. I got the reason why percent is not useful criteria but k out of n is. A percentage alone can mislead, so results are written as k of n. For example, 33% false alarms here is only 1 of 3. I learnt about confusion matrix (TP{True Positive} , TN , FP , FN). Mapping found = TP, missed = FN, false alarm = FP, quiet = TN.
-- Result:
-As of now (29th dec) no new bug set was added so I ran tests on the bug set of repo that was initailly uploaded.
+
+
+### Result
+
+As of 29 December, no new entries had been added, so I ran the tests on the bug set initially in the repo.
+
 | Measure | Result |
 |---|---|
 | Bugs found, with an input that really fails | 12 of 16 (75%) |

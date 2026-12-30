@@ -28,7 +28,11 @@ def route(doubt: str, code: str | None) -> str:
     (The doubt's words don't matter: "my code is slow" without code is still a concept doubt,
     because there is nothing to run.)"""
     # TODO (Midterm)
-    raise NotImplementedError("Midterm: route")
+    #raise NotImplementedError("Midterm: route")
+    if code is not None and code.strip():
+        return "code"
+    else:
+        return "concept"
 
 
 # ----------------------------------------------------------------------------
@@ -40,7 +44,12 @@ CPP_SIGNS = ("#include", "int main", "std::", "using namespace", "cout", "cin >>
 def guess_language(code: str) -> str:
     """"cpp" if the code contains any of CPP_SIGNS, otherwise "python"."""
     # TODO (Midterm)
-    raise NotImplementedError("Midterm: guess_language")
+    found = any(word in code for word in CPP_SIGNS)
+    if found:
+        return "cpp"
+    else:
+        return "python"
+    
 
 
 # ----------------------------------------------------------------------------
@@ -66,8 +75,26 @@ def answer(doubt: str, code: str | None = None, language: str | None = None, pro
         otherwise NO_MODEL_CONCEPT + one line per hit: f"\\n- {chunk.title} > {chunk.section}"
     """
     # TODO (Midterm)
-    raise NotImplementedError("Midterm: answer")
+    if(route(doubt , code) == "code"):
+        language = language or guess_language(code)
+        return solve(doubt, code, language, problem, None, chat).reply
 
+    if chat is not None:
+        out = rag(doubt)
+        ans = out["answer"] + "\n\nSources:"
+        for source in out["sources"]:
+            ans += f"\n[S{source['n']}] {source['doc']} > {source['section']}"
+        return ans
+
+    hits = search(doubt, 3)
+    if not hits:
+        return NOTHING_FOUND  
+    else:
+        ans = NO_MODEL_CONCEPT
+        for chunk , score in hits:
+            ans += f"\n- {chunk.title} > {chunk.section}"
+        return ans
+    
 
 # ----------------------------------------------------------------------------
 # Given: the real pieces, for scripts/ask_tutor.py

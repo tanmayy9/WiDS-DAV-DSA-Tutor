@@ -43,7 +43,7 @@ Each week you build one **layer** of the tutor, so instead of assignments you ge
 |---|---|---|
 | **[Week 1](week1/README.md)** | **Knowledge base**: search + answers with sources (RAG) | LLMs, APIs, chunking, keyword search (BM25), embeddings, evaluation |
 | **[Week 2](week2/README.md)** | **Code tools + agent** (Python and C++): a safe sandbox, a class bug set, a stress tester that finds the smallest input where your code fails, a speed checker, an agent that decides which tool to use, and an honest measurement of it all. Then the **[midterm](midterm/README.md)** | Running untrusted code safely, stress testing, measuring speed, tool use, agents, evaluation |
-| Week 3 *(coming soon)* | **Teaching + better search**: router, hint ladder, answer-leak guard, hybrid search with a reranker, first ablations | Controlling LLM behaviour, reranking, experiment design |
+| **[Week 3](week3/README.md)** | **A better teacher**: use both searches together, work out what kind of doubt it is, give hints in small steps without giving the answer away, and check which part really helped | Combining searches, sorting with rules or a model, checking what a model says, fair experiments |
 | Week 4 *(coming soon)* | **Putting it together**: student memory, trace visuals, demo app, full evaluation, report | Ablations, honest reporting, product |
 
 ## How to use this repo
@@ -100,7 +100,8 @@ Stuck on a word? Check the **[glossary](glossary.md)**. Every term we use is exp
 ├── benchmark/             ← our shared test questions (everyone contributes!)
 ├── week1/                 ← week 1 guide, resources and tasks
 ├── week2/                 ← week 2 guide, resources and tasks
+├── week3/                 ← week 3 guide, resources and tasks
 └── reports/               ← your weekly reports go here
 ```
 
-**Ready? → [Setup](setup/setup_guide.md) → [Week 1](week1/README.md) → [Week 2](week2/README.md)**
+**Ready? → [Setup](setup/setup_guide.md) → [Week 1](week1/README.md) → [Week 2](week2/README.md) → [Week 3](week3/README.md)**

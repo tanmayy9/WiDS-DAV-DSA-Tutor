@@ -8,6 +8,7 @@ A **benchmark** is a fixed set of test questions with known correct answers. Eve
 |---|---|---|
 | `concept_set/` | Concept questions: does search find the right article? Is the answer correct? | Week 1 |
 | `bug_set/` | Buggy (and some correct) solutions with a known bug: does the tutor find it, with a real counterexample? | Week 2 |
+| `doubt_set/` | Students' doubts with the kind each one is: does the tutor sort them right? See [Week 3, Task 2](../week3/tasks/task2_doubt_sorter.md) | Week 3 |
 
 ## Concept set: question format
 

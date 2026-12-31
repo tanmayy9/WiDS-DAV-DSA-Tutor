@@ -1,0 +1,42 @@
+{
+  "mentors-01": {
+    "failing_input": "2\n1 1\n",
+    "expected": "2\n",
+    "got": "1\n"
+  },
+  "mentors-02": {
+    "failing_input": "3 1\n1000000000 1000000000 1000000000\n1 3\n",
+    "expected": "3000000000\n",
+    "got": "main.cpp:11:29: runtime error: signed integer overflow: 2000000000 + 1000000000 cannot be represented in type 'int'\n"
+  },
+  "mentors-03": {
+    "failing_input": "2 -1\n-4 3\n",
+    "expected": "1\n",
+    "got": "0\n"
+  },
+  "mentors-04": {
+    "failing_input": "2 9\n7 3\n",
+    "expected": "3\n",
+    "got": "-1\n"
+  },
+  "mentors-05": {
+    "failing_input": "1\n0\n",
+    "expected": "-1\n",
+    "got": "line 6: IndexError: list index out of range\n"
+  },
+  "mentors-06": {
+    "failing_input": "2 1\n0 -1\n",
+    "expected": "0 -1\n",
+    "got": "0 0\n"
+  },
+  "mentors-07": {
+    "failing_input": "2\n5 5\n",
+    "expected": "1\n",
+    "got": "2\n"
+  },
+  "mentors-08": {
+    "failing_input": "]\n",
+    "expected": "NO\n",
+    "got": "YES\n"
+  }
+}

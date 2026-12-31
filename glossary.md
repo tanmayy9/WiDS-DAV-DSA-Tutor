@@ -286,7 +286,7 @@ A way to see how much a number could change with a different sample: resample yo
 
 ---
 
-*Words for Weeks 3–4 (router, hint ladder, leak guard, reranker, LoRA, ...) will be added as we get there.*
+*Week 3 words are at the end of this page. Week 4 words will be added when we get there.*
 
 ### Added in the one-level Week 2
 
@@ -322,3 +322,31 @@ found (real bug, shown with an input that really fails), missed, false alarm (bu
 
 **"k of n"**
 How every result is written in Task 6: "4 of 5 (80%)". The reader sees at once how many entries a number is based on.
+
+---
+
+## Week 3
+
+**Joined search (hybrid search)**
+Searching by words and by meaning at the same time, and joining the two result lists into one.
+
+**Points by position (reciprocal rank fusion, RRF)**
+How the two lists are joined. A chunk gets 1 / (60 + position) points from each list it is in, so the different kinds of scores never have to be compared.
+
+**Second look (re-ranking, cross-encoder)**
+A slower model that reads the question and one chunk together and gives a number for how well they match. We use it only on the few chunks that the fast searches found.
+
+**Doubt sorter (router, intent classification)**
+The part that decides which of the seven kinds a doubt is, so the tutor knows which tool to use first.
+
+**Few-shot prompting**
+Putting a few solved examples in the prompt, so the model sees what you want.
+
+**Hint steps (hint ladder)**
+Help in four steps: a nudge, the idea, the plan, the answer. The student gets the next one only by asking.
+
+**Hint check (leak guard, guardrail)**
+Code that reads a hint before it is sent and stops it if it gives away more than its step allows.
+
+**Switching off one part (ablation study)**
+Measuring the tutor with one part missing, to see what that part was doing.

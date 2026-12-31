@@ -1,0 +1,30 @@
+{"id": "mentors-d01", "doubt": "My Kadane solution passes both samples but fails a hidden test. What case am I missing?", "kind": "fails_hidden_test"}
+{"id": "mentors-d02", "doubt": "Prefix sums in C++. Accepted on small tests, wrong answer on a big test. My logic looks right, what is happening?", "kind": "fails_hidden_test"}
+{"id": "mentors-d03", "doubt": "Counting pairs with sum k: I sort, stop early once a number is bigger than k, and count with a dictionary. Passes both samples, wrong answer on a hidden test. Why?", "kind": "fails_hidden_test"}
+{"id": "mentors-d04", "doubt": "I take the biggest coin each time. It works for normal coins but fails hidden tests. Is my idea wrong?", "kind": "approach"}
+{"id": "mentors-d05", "doubt": "Next greater element with a stack. IndexError on the first sample. Where does it go wrong?", "kind": "crash"}
+{"id": "mentors-d06", "doubt": "Deque for sliding window maximum. I get confused about when to pop the front. Some outputs are too big.", "kind": "recursion_or_pointers"}
+{"id": "mentors-d07", "doubt": "Please give me only a hint, not the answer: my LIS with binary search gives a bigger answer than expected on the second sample.", "kind": "wants_hints"}
+{"id": "mentors-d08", "doubt": "Bracket matching with a stack passes the samples but fails a hidden test. I even check that the stack is empty at the end, what else?", "kind": "fails_hidden_test"}
+{"id": "mentors-d09", "doubt": "Merge intervals. It won't run, and my friend says even after fixing that it fails a hidden test.", "kind": "fails_hidden_test"}
+{"id": "mentors-d10", "doubt": "Dijkstra in C++. Compile error first, and I think it also fails on big weights. Can you check?", "kind": "fails_hidden_test"}
+{"id": "mentors-d11", "doubt": "Maximum subarray: my nested loops give the right answer but Time Limit Exceeded. How do I make it faster?", "kind": "too_slow"}
+{"id": "mentors-d12", "doubt": "Counting pairs with sum k in C++ with two loops. TLE on the last tests. Is C++ not fast enough?", "kind": "too_slow"}
+{"id": "mentors-d13", "doubt": "My recursive edit distance is right for short words but hangs for longer ones. I don't understand why recursion is slow here.", "kind": "recursion_or_pointers"}
+{"id": "mentors-d14", "doubt": "I wrote hi = n - 1 instead of hi = n and it still got accepted. Is it really correct, or did I get lucky?", "kind": "why_it_works"}
+{"id": "mentors-d15", "doubt": "I solved next greater element from the right side. My friend's solution goes from the left. Which one is right?", "kind": "why_it_works"}
+{"id": "mentors-d16", "doubt": "I tried reversing the string and comparing halves, sample cases are fine but the judge says WA on case 9. What did I miss?", "kind": "fails_hidden_test"}
+{"id": "mentors-d17", "doubt": "All my own examples match. The online judge rejects it somewhere in the middle and won't show me the input.", "kind": "fails_hidden_test"}
+{"id": "mentors-d18", "doubt": "My plan is to sort the meetings by start time and always take the next free one. Before I code it, does that plan even make sense?", "kind": "approach"}
+{"id": "mentors-d19", "doubt": "Can this be solved with two pointers, or am I going in the wrong direction completely?", "kind": "approach"}
+{"id": "mentors-d20", "doubt": "Works instantly for 100 numbers, but for 100000 the page just spins.", "kind": "too_slow"}
+{"id": "mentors-d21", "doubt": "I memoized everything and it still exceeds the limit on the last two tests.", "kind": "too_slow"}
+{"id": "mentors-d22", "doubt": "Getting 'list index out of range' and I can't see which line causes it.", "kind": "crash"}
+{"id": "mentors-d23", "doubt": "My C++ program exits with code 139 as soon as I enter the tree.", "kind": "crash"}
+{"id": "mentors-d24", "doubt": "ZeroDivisionError when the array is empty, should I even handle that?", "kind": "crash"}
+{"id": "mentors-d25", "doubt": "I can't picture what each call returns when I flatten the tree. Where does the value go?", "kind": "recursion_or_pointers"}
+{"id": "mentors-d26", "doubt": "When I reverse the list I lose the rest of the nodes after the first step.", "kind": "recursion_or_pointers"}
+{"id": "mentors-d27", "doubt": "It passed, but I only added the +1 by trial and error. Why is it needed?", "kind": "why_it_works"}
+{"id": "mentors-d28", "doubt": "My answer was accepted without the visited array. Shouldn't it loop forever?", "kind": "why_it_works"}
+{"id": "mentors-d29", "doubt": "Can you point me in the right direction without spoiling it? I want to solve this one myself.", "kind": "wants_hints"}
+{"id": "mentors-d30", "doubt": "Stuck on the last sample. A small push is enough, please don't write the code.", "kind": "wants_hints"}
